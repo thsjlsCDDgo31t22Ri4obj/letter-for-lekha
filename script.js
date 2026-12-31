@@ -12,11 +12,26 @@ function openLetter() {
 
     isOpened = true;
 
-    document.body.appendChild(letter);
     envelope.classList.add("open");
-    letter.classList.add("letter-open");
+
+    // Сначала приподнимаем письмо над конвертом
+    letter.classList.add("letter-lift");
+
+    // Даём анимации подъёма начаться
+    setTimeout(() => {
+        // Переносим письмо в body
+        document.body.appendChild(letter);
+
+        // Запускаем плавное увеличение
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                letter.classList.add("letter-open");
+            });
+        });
+    }, 700);
 
     intro.querySelector("h1").textContent = "Для тебя, Лёха ❤️";
+
     intro.querySelector(".hint").textContent =
         "Одно маленькое послание от меня";
 
@@ -34,4 +49,3 @@ function openLetter() {
 
 openButton.addEventListener("click", openLetter);
 envelope.addEventListener("click", openLetter);
-
