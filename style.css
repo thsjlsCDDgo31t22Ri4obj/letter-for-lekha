@@ -21,25 +21,9 @@ body {
 
 /* СНЕГ ВРЕМЕННО ОТКЛЮЧЁН ДЛЯ ТЕСТА */
 body::before {
-    display: none;
-
-    content: "";
-    position: fixed;
-    inset: -100px 0 0;
-    pointer-events: none;
-    z-index: 50;
-
-    background-image:
-        radial-gradient(2px 2px at 20px 30px, white, transparent),
-        radial-gradient(2px 2px at 100px 150px, white, transparent),
-        radial-gradient(3px 3px at 200px 80px, white, transparent),
-        radial-gradient(2px 2px at 300px 220px, white, transparent),
-        radial-gradient(2px 2px at 400px 120px, white, transparent),
-        radial-gradient(3px 3px at 500px 250px, white, transparent);
-
-    background-size: 550px 300px;
-    opacity: 0.55;
-    animation: snowfall 12s linear infinite;
+    content: none !important;
+    display: none !important;
+    animation: none !important;
 }
 
 @keyframes snowfall {
@@ -355,4 +339,7 @@ body::before {
     .bottom-text {
         font-size: 15px;
     }
+    * {
+    animation: none !important;
+}
 }
