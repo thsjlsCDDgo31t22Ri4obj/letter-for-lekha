@@ -12,13 +12,15 @@ function openLetter() {
 
     isOpened = true;
 
+    // Открываем клапан конверта
     envelope.classList.add("open");
 
-    // Сначала приподнимаем письмо над конвертом
+    // Сначала приподнимаем письмо
     letter.classList.add("letter-lift");
 
     // Даём анимации подъёма начаться
     setTimeout(() => {
+
         // Переносим письмо в body
         document.body.appendChild(letter);
 
@@ -28,16 +30,20 @@ function openLetter() {
                 letter.classList.add("letter-open");
             });
         });
+
     }, 700);
 
+    // Меняем заголовок
     intro.querySelector("h1").textContent = "Для тебя, Лёха ❤️";
 
     intro.querySelector(".hint").textContent =
         "Одно маленькое послание от меня";
 
+    // Меняем нижнюю надпись
     bottomText.textContent =
         "Надеюсь, это письмо подарит тебе улыбку ✨";
 
+    // Скрываем кнопку
     openButton.textContent = "Письмо открыто ❤️";
     openButton.style.opacity = "0";
     openButton.style.pointerEvents = "none";
@@ -47,5 +53,8 @@ function openLetter() {
     }, 400);
 }
 
+// Открытие кнопкой
 openButton.addEventListener("click", openLetter);
+
+// Открытие нажатием на конверт
 envelope.addEventListener("click", openLetter);
